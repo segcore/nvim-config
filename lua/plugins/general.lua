@@ -46,10 +46,25 @@ return {
   { -- Add indentation guides even on blank lines
     'lukas-reineke/indent-blankline.nvim',
     event = 'VeryLazy',
-    -- See `:help ibl`
+    enabled = true,
     main = 'ibl',
-    opts = {},
-    enabled = false,
+    config = function()
+      local ibl = require('ibl')
+      local opts = {
+        enabled = false,
+        indent = { char = '▏' },
+        scope = {
+          enabled = true,
+          show_exact_scope = true,
+        },
+      }
+      ibl.setup(opts)
+      vim.keymap.set('n', '<leader>ti', function()
+        opts.enabled = not opts.enabled
+        ibl.update(opts)
+        print("indent-blankline " .. (opts.enabled and "enabled" or "disabled"))
+      end, { desc = "Toggle indent-blankline" })
+    end,
   },
 
   {
@@ -191,6 +206,7 @@ return {
   -- File browser, electric boogaloo
   {
     'https://github.com/stevearc/oil.nvim',
+    -- enabled = false,
     opts = {
       default_file_explorer = true,
       columns = {
