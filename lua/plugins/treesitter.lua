@@ -69,6 +69,7 @@ return {
         'php',
         'printf',
         'proto',
+        'python',
         'regex',
         'rust',
         'sql',
