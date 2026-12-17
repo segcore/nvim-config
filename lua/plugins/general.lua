@@ -2,8 +2,6 @@ return {
   -- Detect tabstop and shiftwidth automatically
   'tpope/vim-sleuth',
 
-  -- Navigate between tmux panes with ctrl-h/j/k/l
-  'christoomey/vim-tmux-navigator',
   'terrastruct/d2-vim',
   'aklt/plantuml-syntax',
   'ThePrimeagen/vim-be-good',
