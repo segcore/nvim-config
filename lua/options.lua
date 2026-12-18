@@ -86,8 +86,10 @@ vim.diagnostic.config({
   underline = true,
   signs = false,
   jump = {
-    float = true,
     wrap = false,
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({bufnr = bufnr, scope = "cursor"})
+    end,
   },
 })
 

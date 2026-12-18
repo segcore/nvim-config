@@ -6,11 +6,17 @@ vim.cmd.packadd('nvim.tohtml')
 
 vim.api.nvim_create_user_command('LspInfo', 'checkhealth vim.lsp', {})
 
+local group = vim.api.nvim_create_augroup('highlight-yank', { clear = true })
 vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight when yanking text',
-  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+  group = group,
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.hl_op({timeout=100})
+  end,
+})
+vim.api.nvim_create_autocmd('TextPutPost', {
+  group = group,
+  callback = function()
+    vim.hl.hl_op({timeout=50})
   end,
 })
 
