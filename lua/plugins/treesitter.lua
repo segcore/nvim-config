@@ -91,7 +91,8 @@ return {
         print('Warning: tree-sitter-cli is required to build new parsers')
       end
 
-      -- https://github.com/constantitus/tree-sitter-jai
+      -- Ealier: https://github.com/constantitus/tree-sitter-jai
+      -- Newer:  https://github.com/cpoile/tree-sitter-jai
       local dll = vim.fn.expand('~/opt/tree-sitter-jai/build/libtree-sitter-jai.so')
       if vim.fn.filereadable(dll) == 1 then
         local ok, err = vim.treesitter.language.add('jai', { path = dll })
@@ -177,7 +178,7 @@ return {
       select('iv', '@conditional.inner', 'textobjects')
       select('av', '@conditional.outer', 'textobjects')
       swap_next('<leader>a', '@parameter.inner')
-      swap_prev('<leader>A', '@parameter.outer')
+      swap_prev('<leader>A', '@parameter.inner')
 
       goto_next_start(']a', '@parameter.inner')
       goto_next_start(']m', '@function.outer')
