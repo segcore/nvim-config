@@ -63,7 +63,7 @@ vim.opt.inccommand = 'split'
 vim.opt.cursorline = true
 
 -- Keep some space at top and bottom of screen
-vim.opt.scrolloff = 8
+vim.opt.scrolloff = 3
 
 vim.opt.completeopt = 'menuone,noselect,preview'
 vim.opt.termguicolors = true
